@@ -8,6 +8,7 @@ import 'package:multi_vendor/models/sign_up_model.dart';
 import 'package:multi_vendor/views/auth/confirm_sign_up_screen.dart';
 import 'package:multi_vendor/views/auth/sign_in_screen.dart';
 import 'package:multi_vendor/views/mainScreens/main_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthController {
   Future<void> signUpUsers({
@@ -119,12 +120,19 @@ class AuthController {
       );
 
       if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString('accessToken', data['accessToken']);
+        await prefs.setString('idToken', data['idToken']);
+        await prefs.setString('refreshToken', data['refreshToken']);
+        await prefs.setBool('isLogggedIn', true);
         //Navigate user to main screen where they can buy products
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text(jsonDecode(response.body)['message'])),
         );
 
         print('signResponse ${response.body}');
+        print('saved accessToken: ${prefs.getString('accessToken')}');
 
         await Navigator.push(
           context,

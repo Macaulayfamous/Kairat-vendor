@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:multi_vendor/views/mainScreens/main_screen.dart';
+import 'package:multi_vendor/views/auth/sign_in_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -16,7 +16,7 @@ class MyApp extends StatelessWidget {
         
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: MainScreen()
+      home: SignInScreen()
     );
   }
 }
